@@ -1,0 +1,19 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clashgetter-app
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "${EXPOSE_APP_PORT}:8000"
+    working_dir: /clashgetter/src
+    command: ["sh", "-c", "uv run --project /clashgetter uvicorn main:app --host 0.0.0.0 --port 8000 --workers ${WORKERS:-1}"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health').read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

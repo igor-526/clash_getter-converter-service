@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+.venv/
+__pycache__/
+.idea/
+.env
+.env.*
+# src/migration/versions/*
+*pgdata/
+redisdata/
+redis-data/
+.mypy_cache/
+.DS_Store
+logs/
+.vscode/
+src/media/*
