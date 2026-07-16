@@ -9,11 +9,11 @@ secretName: clash-getter-converter-service-secret
 containerPort: 8000
 resources:
   requests:
-    cpu: 100m
+    cpu: 20m
     memory: 128Mi
   limits:
-    cpu: 500m
-    memory: 512Mi
+    cpu: 200m
+    memory: 384Mi
 
 # Ingress settings
 url: api.clashconverter.devil-on-the-wheel.ru
